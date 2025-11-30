@@ -1,0 +1,7 @@
+C:\Users\lnj\RiderProjects\TranslationLearner\TranslationLearner.UnitTest\obj\Debug\net9.0\TranslationLearner.UnitTest.csproj.AssemblyReference.cache
+C:\Users\lnj\RiderProjects\TranslationLearner\TranslationLearner.UnitTest\obj\Debug\net9.0\Avalonia\Resources.Inputs.cache
+C:\Users\lnj\RiderProjects\TranslationLearner\TranslationLearner.UnitTest\obj\Debug\net9.0\Avalonia\resources
+C:\Users\lnj\RiderProjects\TranslationLearner\TranslationLearner.UnitTest\obj\Debug\net9.0\TranslationLearner.UnitTest.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\lnj\RiderProjects\TranslationLearner\TranslationLearner.UnitTest\obj\Debug\net9.0\TranslationLearner.UnitTest.AssemblyInfoInputs.cache
+C:\Users\lnj\RiderProjects\TranslationLearner\TranslationLearner.UnitTest\obj\Debug\net9.0\TranslationLearner.UnitTest.AssemblyInfo.cs
+C:\Users\lnj\RiderProjects\TranslationLearner\TranslationLearner.UnitTest\obj\Debug\net9.0\TranslationLearner.UnitTest.csproj.CoreCompileInputs.cache

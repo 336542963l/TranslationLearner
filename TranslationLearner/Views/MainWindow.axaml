@@ -1,0 +1,114 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:TranslationLearner.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:viewModels="clr-namespace:TranslationLearner.ViewModels"
+        xmlns:converters="clr-namespace:TranslationLearner.Converters"
+        mc:Ignorable="d" d:DesignWidth="1200" d:DesignHeight="800"
+        x:Class="TranslationLearner.Views.MainWindow"
+        Title="TranslationLearner"
+        MinWidth="800"
+        MinHeight="600"
+        x:DataType="viewModels:MainWindowViewModel">
+    
+    <Window.Resources>
+        <converters:BoolToBrushConverter x:Key="BoolToBrushConverter"/>
+        <converters:InverseBoolToVisibilityConverter x:Key="InverseBoolToVisibilityConverter"/>
+    </Window.Resources>
+
+    <Design.DataContext>
+        <vm:MainWindowViewModel />
+    </Design.DataContext>
+
+    <Window.Styles>
+        <Style Selector="TextBlock.header">
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Margin" Value="0 0 0 10"/>
+        </Style>
+    </Window.Styles>
+
+    <DockPanel>
+        <!-- 顶部菜单 -->
+        <Menu DockPanel.Dock="Top">
+            <MenuItem Header="文件">
+                <MenuItem Header="新建项目" Command="{Binding CreateNewProjectCommand}"/>
+                <MenuItem Header="打开原文" Command="{Binding LoadSourceFileCommand}"/>
+                <MenuItem Header="打开翻译" Command="{Binding LoadTranslationFileCommand}"/>
+                <Separator/>
+                <MenuItem Header="保存项目" Command="{Binding SaveProjectCommand}"/>
+                <MenuItem Header="导出翻译" Command="{Binding ExportTranslationsCommand}"/>
+            </MenuItem>
+            <MenuItem Header="工具">
+                <MenuItem Header="生成AI翻译" Command="{Binding GenerateAITranslationCommand}"/>
+            </MenuItem>
+        </Menu>
+
+        <!-- 工具栏 - 使用StackPanel替代ToolBar -->
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Height="40" 
+                   Background="#F0F0F0" IsVisible="{Binding IsProjectLoaded}">
+            <TextBlock Text="{Binding ProjectName}" FontWeight="Bold" Margin="10,0" VerticalAlignment="Center"/>
+            <Rectangle Width="1" Fill="DarkGray" Margin="10,5" VerticalAlignment="Stretch"/>
+            <TextBlock Text="翻译进度:" Margin="10,0" VerticalAlignment="Center"/>
+            <ProgressBar Value="{Binding TranslationProgress}" Minimum="0" Maximum="100" 
+                        Width="200" Height="20" Margin="5,0" VerticalAlignment="Center"/>
+            <TextBlock Text="{Binding TranslationProgress, StringFormat='{}{0:0}%'}" 
+                      Margin="5,0" VerticalAlignment="Center"/>
+        </StackPanel>
+
+        <!-- 主内容区域 -->
+        <Grid RowDefinitions="*" ColumnDefinitions="*,*" 
+              IsVisible="{Binding IsProjectLoaded}" Margin="10">
+            
+            <!-- 原文列 -->
+            <ScrollViewer Grid.Column="0" Margin="0,0,5,0">
+                <ItemsControl ItemsSource="{Binding TranslationPairs}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border BorderBrush="LightGray" BorderThickness="1" 
+                                   Margin="0,0,0,5" Padding="10" CornerRadius="5"
+                                   Background="Transparent">
+                                <TextBlock Text="{Binding OriginalText}" TextWrapping="Wrap"/>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+
+            <!-- 翻译列 -->
+            <ScrollViewer Grid.Column="1" Margin="5,0,0,0">
+                <ItemsControl ItemsSource="{Binding TranslationPairs}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border BorderBrush="LightGray" BorderThickness="1" 
+                                   Margin="0,0,0,5" Padding="10" CornerRadius="5"
+                                   Background="{Binding IsAITranslation, Converter={StaticResource BoolToBrushConverter}}">
+                                <TextBox Text="{Binding Translation, Mode=TwoWay}" 
+                                        Watermark="输入翻译..."
+                                        AcceptsReturn="True" 
+                                        TextWrapping="Wrap"
+                                        MinHeight="60"/>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </Grid>
+
+        <!-- 欢迎界面 -->
+        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center"
+                   IsVisible="{Binding IsProjectLoaded, Converter={StaticResource InverseBoolToVisibilityConverter}}">
+            <TextBlock Text="欢迎使用 TranslationLearner" FontSize="24" FontWeight="Bold" 
+                      HorizontalAlignment="Center" Margin="0,0,0,20"/>
+            <Button Content="新建翻译项目" Command="{Binding CreateNewProjectCommand}" 
+                   HorizontalAlignment="Center" Padding="20,10"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,20,0,0">
+                <Button Content="打开原文文件" Command="{Binding LoadSourceFileCommand}" 
+                       Margin="0,0,10,0" Padding="15,5"/>
+                <Button Content="打开翻译文件" Command="{Binding LoadTranslationFileCommand}" 
+                       Padding="15,5"/>
+            </StackPanel>
+        </StackPanel>
+    </DockPanel>
+</Window>

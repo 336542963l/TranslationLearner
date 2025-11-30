@@ -1,0 +1,28 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TranslationLearner", "TranslationLearner\TranslationLearner.csproj", "{ECCF962F-58B3-4864-A4F4-943D756B09DA}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TranslationLearner.Library", "TranslationLearner.Library\TranslationLearner.Library.csproj", "{FA5544BA-57A9-495A-A4F9-8742DED102DC}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TranslationLearner.UnitTest", "TranslationLearner.UnitTest\TranslationLearner.UnitTest.csproj", "{1CFC1591-1B89-41EA-A806-C88277F914AE}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{ECCF962F-58B3-4864-A4F4-943D756B09DA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{ECCF962F-58B3-4864-A4F4-943D756B09DA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{ECCF962F-58B3-4864-A4F4-943D756B09DA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{ECCF962F-58B3-4864-A4F4-943D756B09DA}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FA5544BA-57A9-495A-A4F9-8742DED102DC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FA5544BA-57A9-495A-A4F9-8742DED102DC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FA5544BA-57A9-495A-A4F9-8742DED102DC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FA5544BA-57A9-495A-A4F9-8742DED102DC}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1CFC1591-1B89-41EA-A806-C88277F914AE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1CFC1591-1B89-41EA-A806-C88277F914AE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1CFC1591-1B89-41EA-A806-C88277F914AE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1CFC1591-1B89-41EA-A806-C88277F914AE}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
